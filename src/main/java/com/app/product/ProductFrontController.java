@@ -8,6 +8,12 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 import com.app.Result;
+import com.app.product.controller.ProductDeleteOkController;
+import com.app.product.controller.ProductListController;
+import com.app.product.controller.ProductReadController;
+import com.app.product.controller.ProductUpdateController;
+import com.app.product.controller.ProductUpdateOkController;
+import com.app.product.controller.ProductWriteController;
 import com.app.product.controller.ProductWriteOkController;
 
 public class ProductFrontController extends HttpServlet {
@@ -17,20 +23,19 @@ public class ProductFrontController extends HttpServlet {
 		String target = req.getRequestURI().replace(req.getContextPath() + "/", "").split("\\.")[0];
 		Result result = null;
 		if(target.equals("write")) {
-			
+			result = new ProductWriteController().execute(req, resp);
 		}else if(target.equals("write-ok")) {
 			result = new ProductWriteOkController().execute(req, resp);
 		}else if(target.equals("list")) {
-//			목록을 가져와서 뿌린다
-//			forward(list.jsp)
+			result = new ProductListController().execute(req, resp);
 		}else if(target.equals("read")) {
-			
+			result = new ProductReadController().execute(req, resp);
 		}else if(target.equals("update")) {
-			
+			result = new ProductUpdateController().execute(req, resp);
 		}else if(target.equals("update-ok")) {
-			
+			result = new ProductUpdateOkController().execute(req, resp);
 		}else if(target.equals("delete-ok")) {
-			
+			result = new ProductDeleteOkController().execute(req, resp);
 		}else {
 //			404 not found
 		}
