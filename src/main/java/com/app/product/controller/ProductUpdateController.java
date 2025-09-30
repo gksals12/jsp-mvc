@@ -6,6 +6,8 @@ import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import org.json.JSONObject;
+
 import com.app.Action;
 import com.app.Result;
 import com.app.dao.ProductDAO;
@@ -19,9 +21,10 @@ public class ProductUpdateController implements Action {
 		Result result = new Result();
 		ProductDAO productDAO = new ProductDAO();
 		Long id = Long.parseLong(req.getParameter("id"));
+		ProductVO foundProduct = null; 
+		
 		try {
-			ProductVO foundProduct = productDAO.select(id).orElseThrow(ProductNotFoundException::new);
-			
+			foundProduct = productDAO.select(id).orElseThrow(ProductNotFoundException::new);
 			req.setAttribute("product", foundProduct);
 		} catch (ProductNotFoundException e) {
 			result.setPath("/error.jsp");
